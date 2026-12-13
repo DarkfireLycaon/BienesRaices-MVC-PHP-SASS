@@ -49,14 +49,14 @@ $router->render('paginas/propiedad', [
       // configurar smtp
      
 $phpmailer->isSMTP();
-$phpmailer->Host = 'smtp.mailtrap.io';
+$phpmailer->Host = $_ENV['MAIL_HOST'];
 $phpmailer->SMTPAuth = true;
-$phpmailer->Username = 'abe8c22a82ead1';
-$phpmailer->Password = '5e20317afaf48d';
+$phpmailer->Username = $_ENV['MAIL_USER'];
+$phpmailer->Password = $_ENV['MAIL_PASS'];
 $phpmailer->SMTPSecure = 'tls';
-$phpmailer-> Port = 2525;
-$phpmailer-> setFrom('admin@bienesraices.com');
-$phpmailer-> addAddress('admin@bienesraices.com', 'BienesRaices.com');
+$phpmailer-> Port = (int)($_ENV['MAIL_PORT'] ?? 2525);
+$phpmailer->setFrom($_ENV['MAIL_FROM']);
+$phpmailer->addAddress($_ENV['MAIL_TO']);
 $phpmailer-> Subject = 'Tienes un nuevo mensaje';
 //habilitar html
 $phpmailer-> isHTML(true);
